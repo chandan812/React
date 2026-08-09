@@ -1,36 +1,23 @@
-import { useState } from "react";
+import Home from "./Home";
+import About from "./About";
+import Contact from "./Contact";
+import {BrowserRouter, Routes, Route, Link} from "react-router-dom";
 
 function App(){
-const [fruits,setFruits] = useState(['Apple', 'Banana', 'Mango', 'Orange', 'Grapes']);
-const [input,setInput] = useState('');
+  return (
+    <BrowserRouter>
+    <nav style={{textAlign:'center',padding:'10px',backgroundColor:'#333'}}>
+    <Link to='/' style={{color:'white',margin:'10px'}}>Home</Link>
+    <Link to='/about' style={{color:'white',margin:'10px'}}>About</Link>
+    <Link to='/contact' style={{color:'white',margin:'10px'}}>Contact</Link>
+    </nav>
+    <Routes>
+      <Route path='/' element={<Home />} />
+      <Route path ='/about' element={<About />} />
+      <Route path='/contact' element={<Contact />} />
 
-const addFruiuts = () =>{
-  if(input ==='') return;
-  setFruits([...fruits,input]);
-  setInput('');
-}
-
-const removeFruits = (index) =>{
-  setFruits(fruits.filter((_,i) => i !== index))
-};
-
-return (
-  <div style={{textAlign:'center',margin:'50px'}}>
-    <h1>Fruits List</h1>
-    <input value={input} onChange={(e)=>
-      setInput(e.target.value)} placeholder="Enter a fruits"/>
-
-      <button onClick={addFruiuts}>Add</button>
-      <ul style={{listStyle:"none"}}>
-        {fruits.map((fruit, index) =>(
-          <li key={index}>
-            {fruit}
-            <button style={{marginLeft:'10px'}} onClick={() => removeFruits(index)}>Remove</button>
-          </li>
-        ))}
-      </ul>
-
-  </div>
-)
+    </Routes>
+    </BrowserRouter>
+  )
 }
 export default App;
