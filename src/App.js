@@ -15,6 +15,7 @@ function App(){
       <Route path='/' element={<Home />} />
       <Route path ='/about' element={<About />} />
       <Route path='/contact' element={<Contact />} />
+      <Route path="*" element={<div><h1>Error 404 Page not found</h1></div>}/>
 
     </Routes>
     </BrowserRouter>
