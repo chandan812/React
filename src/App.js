@@ -2,9 +2,11 @@ import Home from "./Home";
 import About from "./About";
 import Contact from "./Contact";
 import {BrowserRouter, Routes, Route, Link} from "react-router-dom";
+import { ThemeProvider } from "./ThemeContext";
 
 function App(){
   return (
+    <ThemeProvider>
     <BrowserRouter>
     <nav style={{textAlign:'center',padding:'10px',backgroundColor:'#333'}}>
     <Link to='/' style={{color:'white',margin:'10px'}}>Home</Link>
@@ -19,6 +21,7 @@ function App(){
 
     </Routes>
     </BrowserRouter>
+    </ThemeProvider>
   )
 }
 export default App;
